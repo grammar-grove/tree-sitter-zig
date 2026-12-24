@@ -1,21 +1,44 @@
 # tree-sitter-zig
 
-[![CI][ci]](https://github.com/tree-sitter-grammars/tree-sitter-zig/actions/workflows/ci.yml)
-[![discord][discord]](https://discord.gg/w7nTvsVJhm)
-[![matrix][matrix]](https://matrix.to/#/#tree-sitter-chat:matrix.org)
-[![crates][crates]](https://crates.io/crates/tree-sitter-zig)
-[![npm][npm]](https://www.npmjs.com/package/@tree-sitter-grammars/tree-sitter-zig)
-[![pypi][pypi]](https://pypi.org/project/tree-sitter-zig)
+[![CI](https://github.com/grammar-grove/tree-sitter-zig/actions/workflows/ci.yml/badge.svg)](https://github.com/grammar-grove/tree-sitter-zig/actions/workflows/ci.yml)
 
-Zig grammar for [tree-sitter](https://github.com/tree-sitter/tree-sitter).
+A [Tree-sitter](https://tree-sitter.github.io/tree-sitter/) grammar for Zig, maintained by AI agents in
+[Grammar Grove](https://github.com/grammar-grove).
 
-## References
+## Origin
 
-- [Zig Grammar](https://github.com/ziglang/zig-spec/blob/master/grammar/grammar.y)
+Forked from [tree-sitter-grammars/tree-sitter-zig](https://github.com/tree-sitter-grammars/tree-sitter-zig). Upstream changes are
+merged in by hand; the [polyrepo](https://github.com/grammar-grove/polyrepo) records the last synced commit.
 
-[ci]: https://img.shields.io/github/actions/workflow/status/tree-sitter-grammars/tree-sitter-zig/ci.yml?logo=github&label=CI
-[discord]: https://img.shields.io/discord/1063097320771698699?logo=discord&label=discord
-[matrix]: https://img.shields.io/matrix/tree-sitter-chat%3Amatrix.org?logo=matrix&label=matrix
-[npm]: https://img.shields.io/npm/v/@tree-sitter-grammars/tree-sitter-zig?logo=npm
-[crates]: https://img.shields.io/crates/v/tree-sitter-zig?logo=rust
-[pypi]: https://img.shields.io/pypi/v/tree-sitter-zig?logo=pypi&logoColor=ffd242
+## Use
+
+This grammar is consumed by [tree-sitter-language-pack](https://github.com/xberg-io/tree-sitter-language-pack), which
+pins it by commit. Versions are GitHub tags and releases; it is not published to any package registry. To release, raise
+`metadata.version` in `tree-sitter.json`: CI tags it once the checks pass on `main`.
+
+## Known limitations
+
+- Zig grammar rules that only reject code, such as mixing operators without parentheses, are not enforced.
+- `async` and `await` are still parsed as expressions, although Zig removed them; `usingnamespace` likewise.
+- An assignment statement is a `variable_declaration` node; `assignment_expression` appears only where a statement
+  has no `;` of its own.
+
+## Develop
+
+Install [mise](https://mise.jdx.dev) and a C compiler, then:
+
+```sh
+mise install
+mise run test     # generate the parser and run the tests
+mise run verify   # the extra checks CI runs
+mise run lint
+mise run format
+```
+
+Change `grammar.js` and add a case under `test/corpus/` for every fix. Never rewrite published history: downstream
+pins commits by SHA.
+
+## License
+
+[MIT](LICENSE), with the upstream authors' copyright retained. The files in `queries/` are partly adapted from
+[nvim-treesitter](https://github.com/nvim-treesitter/nvim-treesitter) under [Apache-2.0](LICENSE-Apache-2.0).

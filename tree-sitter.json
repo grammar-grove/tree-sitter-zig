@@ -5,17 +5,17 @@
       "name": "zig",
       "camelcase": "Zig",
       "scope": "source.zig",
-      "file-types": [
-        "zig"
-      ],
+      "file-types": ["zig"],
       "highlights": "queries/highlights.scm",
       "injections": "queries/injections.scm",
-      "injection-regex": "^zig$"
+      "injection-regex": "^zig$",
+      "path": ".",
+      "locals": "queries/locals.scm"
     }
   ],
   "metadata": {
-    "version": "1.1.2",
-    "license": "MIT",
+    "version": "2.0.0",
+    "license": "Apache-2.0 AND MIT",
     "description": "Zig grammar for tree-sitter",
     "authors": [
       {
@@ -24,16 +24,7 @@
       }
     ],
     "links": {
-      "repository": "https://github.com/tree-sitter-grammars/tree-sitter-zig"
+      "repository": "https://github.com/grammar-grove/tree-sitter-zig"
     }
-  },
-  "bindings": {
-    "c": false,
-    "go": false,
-    "node": true,
-    "python": false,
-    "rust": true,
-    "swift": false,
-    "zig": true
   }
 }
