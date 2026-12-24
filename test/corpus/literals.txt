@@ -33,7 +33,7 @@ fn init(self: *SomeStruct) void {
               (string_content)))
           (binary_expression
             (integer)
-                (integer))))))
+            (integer))))))
   (function_declaration
     (identifier)
     (parameters)
@@ -42,11 +42,12 @@ fn init(self: *SomeStruct) void {
       (expression_statement
         (call_expression
           (identifier)
-          (anonymous_struct_initializer
-            (initializer_list
-              (integer)
-              (integer)
-              (integer)))))))
+          (arguments
+            (anonymous_struct_initializer
+              (initializer_list
+                (integer)
+                (integer)
+                (integer))))))))
   (function_declaration
     (identifier)
     (parameters
@@ -59,7 +60,6 @@ fn init(self: *SomeStruct) void {
       (variable_declaration
         (dereference_expression
           (identifier))
-        (assignment_operator)
         (anonymous_struct_initializer
           (initializer_list
             (field_initializer

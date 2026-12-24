@@ -1,0 +1,273 @@
+================================================================================
+Boolean negation is not an error union
+================================================================================
+
+fn f() !void {
+    if (!ready) return !done;
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (function_declaration
+    (identifier)
+    (parameters)
+    (error_union_type
+      (builtin_type))
+    (block
+      (if_statement
+        (unary_expression
+          (identifier))
+        (return_expression
+          (unary_expression
+            (identifier)))))))
+
+================================================================================
+Bitpack containers and bitpack as a name
+================================================================================
+
+const B = bitpack struct(u8) { a: u0, b: i0 };
+const T = struct {
+    bitpack: Bitpack,
+};
+const x = bitpack.ty;
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (variable_declaration
+    (identifier)
+    (struct_declaration
+      (builtin_type)
+      (container_field
+        (identifier)
+        (builtin_type))
+      (container_field
+        (identifier)
+        (builtin_type))))
+  (variable_declaration
+    (identifier)
+    (struct_declaration
+      (container_field
+        (identifier)
+        (identifier))))
+  (variable_declaration
+    (identifier)
+    (field_expression
+      (identifier)
+      (identifier))))
+
+================================================================================
+Former keywords as names
+================================================================================
+
+const Vtable = struct {
+    async: *const fn () void,
+    await: *Fiber,
+    async,
+};
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (variable_declaration
+    (identifier)
+    (struct_declaration
+      (container_field
+        (identifier)
+        (pointer_type
+          (function_signature
+            (parameters)
+            (builtin_type))))
+      (container_field
+        (identifier)
+        (pointer_type
+          (identifier)))
+      (container_field
+        (identifier)))))
+
+================================================================================
+Empty containers
+================================================================================
+
+const O = opaque {};
+const S = struct {};
+const E = enum {};
+const U = union {};
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (variable_declaration
+    (identifier)
+    (opaque_declaration))
+  (variable_declaration
+    (identifier)
+    (struct_declaration))
+  (variable_declaration
+    (identifier)
+    (enum_declaration))
+  (variable_declaration
+    (identifier)
+    (union_declaration)))
+
+================================================================================
+Container fields of any type expression
+================================================================================
+
+const Set = struct {
+    err: (A || B),
+    struct { error{Foo} },
+};
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (variable_declaration
+    (identifier)
+    (struct_declaration
+      (container_field
+        (identifier)
+        (parenthesized_expression
+          (binary_expression
+            (identifier)
+            (identifier))))
+      (container_field
+        (struct_declaration
+          (container_field
+            (error_set_declaration
+              (identifier))))))))
+
+================================================================================
+Conditional types as slice and pointer elements
+================================================================================
+
+fn f(vec: []if (is_const) A else B, one: *if (x) C else D) void {}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (function_declaration
+    (identifier)
+    (parameters
+      (parameter
+        (identifier)
+        (slice_type
+          (if_type_expression
+            (identifier)
+            (identifier)
+            (identifier))))
+      (parameter
+        (identifier)
+        (pointer_type
+          (if_type_expression
+            (identifier)
+            (identifier)
+            (identifier)))))
+    (builtin_type)
+    (block)))
+
+================================================================================
+Assembly clobbers as an expression
+================================================================================
+
+fn f() void {
+    asm volatile ("flushw" ::: .{ .memory = true });
+    asm volatile ("" ::: "memory", "cc");
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (function_declaration
+    (identifier)
+    (parameters)
+    (builtin_type)
+    (block
+      (expression_statement
+        (asm_expression
+          (string
+            (string_content))
+          (asm_output
+            (asm_input
+              (asm_clobbers
+                (anonymous_struct_initializer
+                  (initializer_list
+                    (field_initializer
+                      (identifier)
+                      (boolean)))))))))
+      (expression_statement
+        (asm_expression
+          (string)
+          (asm_output
+            (asm_input
+              (asm_clobbers
+                (string
+                  (string_content))
+                (string
+                  (string_content))))))))))
+
+================================================================================
+Assignments are statements
+================================================================================
+
+fn f() void {
+    x = 1;
+    a, b = c;
+    if (ok) n += 1;
+    defer n -= 1;
+    errdefer |e| last = e;
+    while (i < n) : (i += 1) sum += i;
+    const s = .{ .a = 1 };
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (function_declaration
+    (identifier)
+    (parameters)
+    (builtin_type)
+    (block
+      (variable_declaration
+        (identifier)
+        (integer))
+      (variable_declaration
+        (identifier)
+        (identifier)
+        (identifier))
+      (if_statement
+        (identifier)
+        (assignment_expression
+          (identifier)
+          (integer)))
+      (defer_statement
+        (expression_statement
+          (assignment_expression
+            (identifier)
+            (integer))))
+      (errdefer_statement
+        (payload
+          (identifier))
+        (expression_statement
+          (assignment_expression
+            (identifier)
+            (identifier))))
+      (labeled_statement
+        (while_statement
+          (binary_expression
+            (identifier)
+            (identifier))
+          (assignment_expression
+            (identifier)
+            (integer))
+          (assignment_expression
+            (identifier)
+            (identifier))))
+      (variable_declaration
+        (identifier)
+        (anonymous_struct_initializer
+          (initializer_list
+            (field_initializer
+              (identifier)
+              (integer))))))))

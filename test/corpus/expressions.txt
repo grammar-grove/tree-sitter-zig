@@ -19,27 +19,26 @@ test {
   (test_declaration
     (block
       (defer_statement
-        (assignment_expression
-          (identifier)
-          (assignment_operator)
-          (integer)))
+        (expression_statement
+          (assignment_expression
+            (identifier)
+            (integer))))
       (switch_expression
         (identifier)
         (switch_case
           (integer)
           (integer)
           (call_expression
-            (identifier)))
+            (identifier)
+            (arguments)))
         (switch_case
           (integer)
           (assignment_expression
             (identifier)
-            (assignment_operator)
             (integer)))
         (switch_case
           (assignment_expression
             (identifier)
-            (assignment_operator)
             (binary_expression
               (identifier)
               (integer)))))
@@ -55,7 +54,6 @@ test {
         (else_clause
           (variable_declaration
             (identifier)
-            (assignment_operator)
             (integer))))
       (labeled_statement
         (while_statement
@@ -64,9 +62,7 @@ test {
             (integer))
           (assignment_expression
             (identifier)
-            (assignment_operator)
             (integer))
           (assignment_expression
             (identifier)
-            (assignment_operator)
             (integer)))))))

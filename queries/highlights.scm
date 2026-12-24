@@ -66,6 +66,21 @@
 (container_field
   name: (identifier) @variable.member)
 
+; Namespaces and types in a qualified type
+(parameter
+  type: (field_expression
+    member: (identifier) @type))
+
+(parameter
+  type: (field_expression
+    object: (identifier) @type))
+
+(parameter
+  type: (field_expression
+    object: (field_expression
+      object: (identifier) @type
+      member: (identifier) @type)))
+
 ; Functions
 (builtin_identifier) @function.builtin
 
@@ -126,8 +141,6 @@
 ] @keyword.type
 
 [
-  "async"
-  "await"
   "suspend"
   "nosuspend"
   "resume"
@@ -180,9 +193,27 @@
   "extern"
   "comptime"
   "packed"
-  "bitpack"
   "threadlocal"
 ] @keyword.modifier
+
+; Words that are keywords only here and identifiers elsewhere
+(async_expression
+  "async" @keyword.coroutine)
+
+(await_expression
+  "await" @keyword.coroutine)
+
+(struct_declaration
+  "bitpack" @keyword.modifier)
+
+(enum_declaration
+  "bitpack" @keyword.modifier)
+
+(union_declaration
+  "bitpack" @keyword.modifier)
+
+(opaque_declaration
+  "bitpack" @keyword.modifier)
 
 ; Operator
 [
