@@ -19,9 +19,7 @@ pins it by commit. Versions are GitHub tags and releases; it is not published to
 ## Known limitations
 
 - Zig grammar rules that only reject code, such as mixing operators without parentheses, are not enforced.
-- `async` and `await` are still parsed as expressions, although Zig removed them; `usingnamespace` likewise.
-- An assignment statement is a `variable_declaration` node; `assignment_expression` appears only where a statement
-  has no `;` of its own.
+- `async`, `await` and `usingnamespace` are still parsed, although Zig removed them, so that older sources keep parsing.
 
 ## Develop
 

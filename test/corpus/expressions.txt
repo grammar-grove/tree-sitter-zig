@@ -52,9 +52,10 @@ test {
               (integer)
               (integer))))
         (else_clause
-          (variable_declaration
-            (identifier)
-            (integer))))
+          (expression_statement
+            (assignment_expression
+              (identifier)
+              (integer)))))
       (labeled_statement
         (while_statement
           (binary_expression

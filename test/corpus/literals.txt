@@ -57,18 +57,19 @@ fn init(self: *SomeStruct) void {
           (identifier))))
     (builtin_type)
     (block
-      (variable_declaration
-        (dereference_expression
-          (identifier))
-        (anonymous_struct_initializer
-          (initializer_list
-            (field_initializer
-              (identifier)
-              (identifier))
-            (field_initializer
-              (identifier
-                (string
-                  (string_content)))
-              (binary_expression
-                (integer)
-                (integer)))))))))
+      (expression_statement
+        (assignment_expression
+          (dereference_expression
+            (identifier))
+          (anonymous_struct_initializer
+            (initializer_list
+              (field_initializer
+                (identifier)
+                (identifier))
+              (field_initializer
+                (identifier
+                  (string
+                    (string_content)))
+                (binary_expression
+                  (integer)
+                  (integer))))))))))

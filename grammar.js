@@ -66,6 +66,7 @@ module.exports = grammar({
 
     [$.comptime_type_expression, $.expression],
     [$.comptime_type_expression, $.parameter],
+    [$._variable_declaration_expression_statement, $.assignment_expression],
   ],
 
   extras: ($) => [$.comment, /\s/],
@@ -145,12 +146,15 @@ module.exports = grammar({
           $.expression,
           ";",
         ),
+        // A destructuring that declares a name after the first target: `x, const y = ..`.
         seq(
           $.expression,
-          choice(
-            seq(assignmentOperator(), $.expression),
-            seq(repeat1(prec(1, seq(",", choice($._variable_declaration_header, $.expression)))), "=", $.expression),
-          ),
+          repeat(seq(",", $.expression)),
+          ",",
+          $._variable_declaration_header,
+          repeat(seq(",", choice($._variable_declaration_header, $.expression))),
+          "=",
+          $.expression,
           ";",
         ),
       ),
@@ -258,6 +262,7 @@ module.exports = grammar({
         $.errdefer_statement,
         $.expression_statement,
         alias($._variable_declaration_expression_statement, $.variable_declaration),
+        alias($._assignment_statement, $.expression_statement),
         $.if_statement,
         $.for_statement,
         $.while_statement,
