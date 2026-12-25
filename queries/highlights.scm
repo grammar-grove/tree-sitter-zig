@@ -110,6 +110,12 @@
     (builtin_identifier) @keyword.import
     (#any-of? @keyword.import "@import" "@cImport")))
 
+; `_ = @import("x.zig");` in a test block
+(assignment_expression
+  right: (builtin_function
+    (builtin_identifier) @keyword.import
+    (#any-of? @keyword.import "@import" "@cImport")))
+
 ; Builtins
 [
   "c"
